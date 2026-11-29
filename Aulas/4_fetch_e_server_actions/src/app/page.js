@@ -1,9 +1,9 @@
-import Image from "next/image";
+
 import Link from "next/link";
 import { db } from "@/db.js";
 
-import Button from "@/components/Button";
-import { deleteTodo } from "@/actions";
+
+
 
 export const instant = false;
 
@@ -34,12 +34,10 @@ export default async function Home() {
               <Link href={`/todos/${todo.id}/edit`} className="bg-yellow-500 text-white px-4 py-2 rounded hover:bg-yellow-600 transition">
                 Editar
               </Link>
-              <form action={deleteTodo}>
-                <input type="hidden" name="id" value={todo.id} />
-                <Button  >
-                  Excluir
-                </Button>
-              </form>
+
+              
+              
+              
             </div>
           </div>
 

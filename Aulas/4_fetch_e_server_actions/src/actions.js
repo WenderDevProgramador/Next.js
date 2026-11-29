@@ -1,6 +1,7 @@
 "use server"
 
 import { db } from "@/db.js";
+import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 
 
@@ -15,6 +16,8 @@ export async function deleteTodo(formData) {
             id: id,
         },
     });
+
+    revalidatePath("/");
 
     redirect("/");
 }
@@ -90,5 +93,39 @@ export const updateTodo = async (formState, formData) => {
         return { errors: error.message };
     }
 
+    revalidatePath("/");
+
     redirect("/");
+}
+
+
+export const toggleTodoStatus = async (formData) => {
+
+    const id = Number(formData.get("id"));
+    
+    const todo = await db.todo.findFirst({
+        where: {
+            id: id,
+        },
+    });
+
+    if(!todo) {
+        throw new Error("Tarefa não encontrada.");
+    }
+
+    const newStatus = todo.status === "Concluído" ? "Pendente" : "Concluído";
+
+    await db.todo.update({
+        where: {
+            id: id,
+        },
+        data: {
+            status: newStatus,
+        },
+    });
+
+    revalidatePath("/");
+
+    redirect("/");
+
 }
